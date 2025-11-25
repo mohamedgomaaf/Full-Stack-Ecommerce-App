@@ -1,29 +1,37 @@
 import { Button, Card, Image, Text } from "@chakra-ui/react";
+import { Link } from "react-router-dom";
 
-function ProductCard() {
+function ProductCard({ product }) {
+  console.log(`${import.meta.env.VITE_API_URL}${product.thumbnail?.formats?.thumbnail?.url}`)
   return (
-    <Card.Root maxW="sm" overflow="hidden">
+    <Card.Root overflow="hidden" border={"solid 1px #a8b5c8"} bg="none">
       <Image
-        src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1770&q=80"
-        alt="Green double couch with wooden legs"
-        width={"100px"}
-        height={"100px"}
-        borderRadius={"50%"}
+        src={`${import.meta.env.VITE_API_URL}${product.thumbnail?.formats?.thumbnail?.url}`}
+        alt={product.title}
+        boxSize="200px"
+        borderRadius="full"
         mx={"auto"}
+        mt={4}
+        objectFit="cover"
       />
-      <Card.Body gap="2">
-        <Card.Title>Living room Sofa</Card.Title>
-        <Card.Description>
-          This sofa is perfect for modern tropical spaces.
+      <Card.Body gap="2" alignItems={"center"}>
+        <Card.Title>{product.title}</Card.Title>
+        <Card.Description color={"white"} textAlign="center" fontSize="sm">
+          {product.description}
         </Card.Description>
-        <Text textStyle="2xl" fontWeight="medium" mt="2">
-          $450
+        <Text textStyle="2xl" fontWeight="medium" mt="2" color="purple.400">
+          ${product.price}
         </Text>
+        <Button
+          as={Link}
+          to={`/product/${product.id}`}
+          mt={5}
+          colorScheme="blue"
+          width={"100%"}
+        >
+          View Details
+        </Button>
       </Card.Body>
-      <Card.Footer gap="2">
-        <Button variant="solid">Buy now</Button>
-        <Button variant="ghost">Add to cart</Button>
-      </Card.Footer>
     </Card.Root>
   );
 }

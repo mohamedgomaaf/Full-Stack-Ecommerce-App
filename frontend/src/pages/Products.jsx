@@ -1,12 +1,20 @@
 import React from "react";
 import ProductCard from "@/components/ProductCard";
-import { Box } from "@chakra-ui/react";
+import { Grid } from "@chakra-ui/react";
+import { useProducts } from "@/hooks/useProducts";
 
 function ProductsPage() {
+  const { data: products, isLoading, error } = useProducts();
   return (
-    <Box margin={4}>
-      <ProductCard />
-    </Box>
+    <Grid
+      margin={30}
+      templateColumns="repeat(auto-fill, minmax(250px, 1fr))"
+      gap={6}
+    >
+      {products?.data?.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </Grid>
   );
 }
 
